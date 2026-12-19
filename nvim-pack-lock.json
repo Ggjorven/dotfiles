@@ -9,6 +9,10 @@
       "rev": "55c0cb59828fbc3bec744288286a46f5d5750b83",
       "src": "https://github.com/greggh/claude-code.nvim"
     },
+    "cmake-tools": {
+      "rev": "9b6b06f80d22c16080cc2efd06c63e9fe852e609",
+      "src": "https://github.com/Civitasv/cmake-tools.nvim"
+    },
     "colorizer": {
       "rev": "5cfe7fffbd01e17b3c1e14af85d5febdef88bd8c",
       "src": "https://github.com/catgoose/nvim-colorizer.lua"
