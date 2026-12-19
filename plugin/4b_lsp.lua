@@ -118,7 +118,6 @@ vim.lsp.config("clangd", {
 		completeUnimported = true,
 		clangdFileStatus = true,
 	},
-	-- Inlay hints are native in clangd 14+; toggled via vim.lsp.inlay_hint
 	settings = {
 		clangd = {
 			InlayHints = {
