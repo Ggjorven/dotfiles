@@ -72,10 +72,11 @@ Leader key: `Space`
 | `]d` | Next diagnostic |
 | `<leader>ch` | Toggle inlay hints |
 | `<leader>ca` | Code action (fix available) |
-| `<leader>cs` | Switch between C/C++ header and source |
 | `<leader>cr` | Rename symbol |
 | `<leader>cf` | Show floating diagnostic |
 | `<leader>cd` | Show diagnostics |
+| `<leader>cs` | Switch between C/C++ header and source |
+| `<leader>cp` | Select CMake build preset |
 
 ---
 

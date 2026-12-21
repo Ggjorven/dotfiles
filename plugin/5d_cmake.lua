@@ -32,3 +32,8 @@ require("cmake-tools").setup({
 		console = "integratedTerminal",
 	},
 })
+
+----------------------------------------------
+-- Keymaps
+----------------------------------------------
+vim.keymap.set("n", "<leader>cp", "<cmd>CMakeSelectBuildPreset<CR>", { desc = "Select CMake build preset" })
