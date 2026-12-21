@@ -21,8 +21,15 @@ vim.pack.add({
 ----------------------------------------------
 -- Setup
 ----------------------------------------------
+local completion_enabled = true
+
 require("blink-cmp").setup({
 	signature = { enabled = true },
+	sources = {
+		default = function()
+			return completion_enabled and { "lsp", "path", "snippets", "buffer" } or {}
+		end,
+	},
 	completion = {
 		list = {
 			selection = {
@@ -36,7 +43,7 @@ require("blink-cmp").setup({
 		},
 		menu = {
 			auto_show = true,
-			auto_show_delay_ms = 0,
+			auto_show_delay_ms = 700,
 			draw = {
 				treesitter = { "lsp" },
 				columns = { { "kind_icon", "label", "label_description", gap = 1 }, { "kind" } },
@@ -55,6 +62,13 @@ require("blink-cmp").setup({
 		["<C-l>"] = { "snippet_forward", "fallback" },
 	},
 })
+vim.keymap.set("n", "<leader>ct", function()
+	completion_enabled = not completion_enabled
+	if not completion_enabled then
+		require("blink-cmp").hide()
+	end
+	vim.notify(completion_enabled and "Completions enabled" or "Completions disabled")
+end, { desc = "Toggle completions" })
 -- vim.lsp.inlay_hint.enable(true)
 vim.diagnostic.config({
 	virtual_text = {

@@ -95,8 +95,11 @@ Leader key: `Space`
 
 ## Completion (blink.cmp)
 
+Automatic completions appear after 700 ms without typing.
+
 | Key | Action |
 |-----|--------|
+| `<leader>ct` | Toggle completions |
 | `<Tab>` | Select next item |
 | `<S-Tab>` | Select previous item |
 | `<Ctrl-Enter>` | Accept selected item |
