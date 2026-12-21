@@ -22,6 +22,39 @@ vim.pack.add({
 -- Setup
 ----------------------------------------------
 local completion_enabled = true
+local completion_session
+
+local function continuing_completion()
+	if not completion_session or vim.api.nvim_get_current_buf() ~= completion_session.buf then
+		return false
+	end
+	local cursor = vim.api.nvim_win_get_cursor(0)
+	if cursor[1] ~= completion_session.row or cursor[2] < completion_session.start_col then
+		completion_session = nil
+		return false
+	end
+	local text = vim.api.nvim_get_current_line():sub(completion_session.start_col + 1, cursor[2])
+	if text:find("[^%w_./%-]") then
+		completion_session = nil
+		return false
+	end
+	return true
+end
+
+vim.api.nvim_create_autocmd("User", {
+	pattern = "BlinkCmpMenuOpen",
+	callback = function()
+		local cursor = vim.api.nvim_win_get_cursor(0)
+		local prefix = vim.api.nvim_get_current_line():sub(1, cursor[2])
+		local start_col = (prefix:find("[%w_./%-]*$") or cursor[2] + 1) - 1
+		completion_session = { buf = vim.api.nvim_get_current_buf(), row = cursor[1], start_col = start_col }
+	end,
+})
+vim.api.nvim_create_autocmd("InsertLeave", {
+	callback = function()
+		completion_session = nil
+	end,
+})
 
 require("blink-cmp").setup({
 	signature = { enabled = true },
@@ -43,7 +76,9 @@ require("blink-cmp").setup({
 		},
 		menu = {
 			auto_show = true,
-			auto_show_delay_ms = 700,
+			auto_show_delay_ms = function()
+				return continuing_completion() and 0 or 700
+			end,
 			draw = {
 				treesitter = { "lsp" },
 				columns = { { "kind_icon", "label", "label_description", gap = 1 }, { "kind" } },
@@ -66,6 +101,7 @@ vim.keymap.set("n", "<leader>ct", function()
 	completion_enabled = not completion_enabled
 	if not completion_enabled then
 		require("blink-cmp").hide()
+		completion_session = nil
 	end
 	vim.notify(completion_enabled and "Completions enabled" or "Completions disabled")
 end, { desc = "Toggle completions" })
