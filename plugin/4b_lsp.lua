@@ -357,6 +357,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lsp_attach_config", { clear = true }),
 	callback = function(args)
 		local bufnr = args.buf
+		local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+		if client and client.name == "clangd" then
+			vim.keymap.set(
+				"n",
+				"<leader>cs",
+				"<cmd>LspClangdSwitchSourceHeader<cr>",
+				{ buffer = bufnr, desc = "Switch header/source" }
+			)
+		end
 
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "Goto definition" })
 		vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = bufnr, desc = "Goto references" })
