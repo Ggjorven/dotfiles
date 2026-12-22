@@ -45,7 +45,7 @@ require("mason-tool-installer").setup({
 		"cpptools",
 		"clang-format",
 		"clang-tidy",
-		-- "cmake-language-server", -- Requires Python < 3.14
+		"cmake-language-server", -- Requires Python < 3.14
 
 		"asm-lsp",
 
