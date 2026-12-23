@@ -95,7 +95,7 @@ Leader key: `Space`
 
 ## Completion (blink.cmp)
 
-Automatic completions appear after 700 ms without typing, then update immediately while completing.
+Automatic completions appear after 400 ms without typing, then update immediately while completing.
 
 | Key | Action |
 |-----|--------|

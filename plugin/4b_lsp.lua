@@ -77,7 +77,7 @@ require("blink-cmp").setup({
 		menu = {
 			auto_show = true,
 			auto_show_delay_ms = function()
-				return continuing_completion() and 0 or 700
+				return continuing_completion() and 0 or 400
 			end,
 			draw = {
 				treesitter = { "lsp" },
