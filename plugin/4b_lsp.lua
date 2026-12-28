@@ -456,6 +456,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 		"*.cc",
 		"*.cxx",
 		"*.hxx",
+		"*.inl",
 		"*.rs",
 		"*.cs",
 		"*.java",
