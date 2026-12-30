@@ -110,9 +110,21 @@
       "rev": "df4792accde9db0043121f32628bcf8e645d9aea",
       "src": "https://github.com/navarasu/onedark.nvim"
     },
+    "open-browser": {
+      "rev": "7d4c1d8198e889d513a030b5a83faa07606bac27",
+      "src": "https://github.com/tyru/open-browser.vim"
+    },
     "plenary": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "pumlsyntax": {
+      "rev": "c14231d4f86645d9e8b291eae18bee5a7bc4a0fa",
+      "src": "https://github.com/aklt/plantuml-syntax"
+    },
+    "pumlview": {
+      "rev": "368a1f331c1ff29f6a3ee76facfca39a7f374b13",
+      "src": "https://github.com/weirongxu/plantuml-previewer.vim"
     },
     "spectre": {
       "rev": "72f56f7585903cd7bf92c665351aa585e150af0f",
