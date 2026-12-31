@@ -159,7 +159,7 @@ vim.lsp.config("clangd", {
 		"clangd",
 		"--background-index",
 		"--clang-tidy",
-		"--header-insertion=iwyu",
+		"--header-insertion=never", -- Don't add includes when accepting completions.
 		"--completion-style=detailed",
 		"--fallback-style=llvm",
 	},
